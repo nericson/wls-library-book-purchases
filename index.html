@@ -1,18 +1,186 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://www.googleapis.com https://openlibrary.org; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>WLS Library – Book Purchases</title><link rel="icon" href="assets/mark.svg"><link rel="stylesheet" href="assets/fonts.css"><link rel="stylesheet" href="style.css"><script type="module" src="app.js"></script></head>
-<body><a class="skip" href="#requests">Skip to purchase lists</a>
-<header><div class="mast"><span class="identity"><img src="assets/mark.svg" alt="" width="42" height="42"><span>WLS <b>Library</b></span></span><button id="connection" class="status"><i></i><span id="storage-label">On this device</span> <span aria-hidden="true">⌄</span></button></div></header>
-<main><section class="hero"><div><div class="kicker">Wisconsin Lutheran Seminary</div><h1>Book purchases</h1><p>Manage purchase requests for the seminary library.</p></div><div class="shelves" aria-hidden="true"><div></div><div></div><div></div></div></section>
-<section class="intake" aria-labelledby="intake-title"><div class="intake-copy"><div class="rubric">Email intake</div><h2 id="intake-title">New request</h2><p>Paste a message or drop an email file. Review the books before adding them to your list.</p>
-<button id="choose" class="under">Choose email file <span aria-hidden="true">↗</span></button><small>EML, MSG or plain text</small><input hidden type="file" id="file" accept=".eml,.msg,.txt,message/rfc822,text/plain"></div>
-<div class="compose"><label for="email">Request email</label><textarea id="email" placeholder="Paste the book request here, or drop an email file…" rows="4"></textarea><div class="row"><span id="file-note" role="status"></span><button id="extract" class="primary">Review books <span aria-hidden="true">→</span></button></div></div></section>
-<section id="requests"><div class="section-heading"><div><div class="rubric">Acquisitions register</div><h2>Purchase lists</h2></div><button id="manual" class="outline">＋ Add a book</button></div>
-<div id="tabs" class="tabs" role="group" aria-label="Purchase lists"></div><div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="filter" type="search" aria-label="Filter books" placeholder="Filter by title, author or ISBN"></label><button id="clear" class="quiet" hidden>Clear live list</button></div>
-<div id="entries"></div></section></main><footer><span>Wisconsin Lutheran Seminary Library</span><span>Book purchases</span></footer>
-<dialog id="review"><form id="review-form"><div class="modal-head"><div><div class="rubric">Book details</div><h2 id="review-heading">Review request</h2></div><button type="button" class="close" data-close aria-label="Close review">×</button></div><p id="review-note"></p><div id="drafts"></div><div class="modal-foot"><button type="button" id="more" class="quiet">＋ Another book</button><button class="primary" id="submit-books">Add to live list</button></div></form></dialog>
-<dialog id="connect"><div class="modal-head"><div><div class="rubric">Storage</div><h2>Private register</h2></div><button class="close" data-close aria-label="Close storage settings">×</button></div><p id="connection-info"></p><form id="connect-form"><label for="token">GitHub access token</label><input type="password" id="token" autocomplete="off" spellcheck="false" required><p>Use a <a id="token-link" href="https://github.com/settings/personal-access-tokens/new?name=WLS%20Library%20book%20purchases&amp;target_name=nericson&amp;contents=write" target="_blank" rel="noopener noreferrer">fine-grained token</a> restricted to <strong>wls-library-acquisitions-data</strong> with Contents read and write. The token stays in memory for this tab.</p><button class="primary">Connect and sync</button></form><div id="connected-tools" hidden><button id="refresh" class="outline">Refresh from GitHub</button> <button id="disconnect" class="quiet">Disconnect</button></div><p id="connect-msg" role="status"></p><hr><button id="export" class="under">Download register JSON ↓</button></dialog>
-<dialog id="confirm"><h2 id="confirm-title"></h2><p id="confirm-body"></p><div class="modal-foot"><button id="cancel" class="outline">Cancel</button><button id="yes" class="primary">Confirm</button></div></dialog>
-<div id="notice" role="status" aria-live="polite"></div></body></html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://api.github.com https://www.googleapis.com https://openlibrary.org; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>WLS Library – Book Purchases</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="stylesheet" href="assets/fonts.css" />
+    <link rel="stylesheet" href="style.css" />
+    <script type="module" src="app.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#requests">Skip to purchase lists</a>
+    <header>
+      <div class="mast">
+        <span class="identity"
+          ><img src="assets/mark.svg" alt="" width="42" height="42" /><span
+            >WLS <b>Library</b></span
+          ></span
+        ><button id="connection" class="status">
+          <i></i><span id="storage-label">On this device</span>
+          <span aria-hidden="true">⌄</span>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div>
+          <div class="kicker">Wisconsin Lutheran Seminary</div>
+          <h1>Book purchases</h1>
+          <p>Manage purchase requests for the seminary library.</p>
+        </div>
+        <div class="shelves" aria-hidden="true">
+          <div></div>
+          <div></div>
+          <div></div>
+        </div>
+      </section>
+      <section class="intake" aria-labelledby="intake-title">
+        <div class="intake-copy">
+          <div class="rubric">Email intake</div>
+          <h2 id="intake-title">New request</h2>
+          <p>
+            Paste a message or drop an email file. Review the books before
+            adding them to your list.
+          </p>
+          <button id="choose" class="under">
+            Choose email file <span aria-hidden="true">↗</span></button
+          ><small>EML, MSG or plain text</small
+          ><input
+            hidden
+            type="file"
+            id="file"
+            accept=".eml,.msg,.txt,message/rfc822,text/plain"
+          />
+        </div>
+        <div class="compose">
+          <label for="email">Request email</label
+          ><textarea
+            id="email"
+            placeholder="Paste the book request here, or drop an email file…"
+            rows="4"
+          ></textarea>
+          <div class="row">
+            <span id="file-note" role="status"></span
+            ><button id="extract" class="primary">
+              Review books <span aria-hidden="true">→</span>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="requests">
+        <div class="section-heading">
+          <div>
+            <div class="rubric">Acquisitions register</div>
+            <h2>Purchase lists</h2>
+          </div>
+          <button id="manual" class="outline">＋ Add a book</button>
+        </div>
+        <div
+          id="tabs"
+          class="tabs"
+          role="group"
+          aria-label="Purchase lists"
+        ></div>
+        <div class="filters">
+          <label class="search"
+            ><span aria-hidden="true">⌕</span
+            ><input
+              id="filter"
+              type="search"
+              aria-label="Filter books"
+              placeholder="Filter by title, author or ISBN" /></label
+          ><button id="clear" class="quiet" hidden>Clear live list</button>
+        </div>
+        <div id="entries"></div>
+      </section>
+    </main>
+    <footer>
+      <span>Wisconsin Lutheran Seminary Library</span
+      ><span>Book purchases</span>
+    </footer>
+    <dialog id="review">
+      <form id="review-form">
+        <div class="modal-head">
+          <div>
+            <div class="rubric">Book details</div>
+            <h2 id="review-heading">Review request</h2>
+          </div>
+          <button
+            type="button"
+            class="close"
+            data-close
+            aria-label="Close review"
+          >
+            ×
+          </button>
+        </div>
+        <p id="review-note"></p>
+        <div id="drafts"></div>
+        <div class="modal-foot">
+          <button type="button" id="more" class="quiet">＋ Another book</button
+          ><button class="primary" id="submit-books">Add to live list</button>
+        </div>
+      </form>
+    </dialog>
+    <dialog id="connect">
+      <div class="modal-head">
+        <div>
+          <div class="rubric">Storage</div>
+          <h2>Private register</h2>
+        </div>
+        <button class="close" data-close aria-label="Close storage settings">
+          ×
+        </button>
+      </div>
+      <p id="connection-info"></p>
+      <form id="connect-form">
+        <label for="token">GitHub access token</label
+        ><input
+          type="password"
+          id="token"
+          autocomplete="off"
+          spellcheck="false"
+          required
+        />
+        <p>
+          Use a
+          <a
+            id="token-link"
+            href="https://github.com/settings/personal-access-tokens/new?name=WLS%20Library%20book%20purchases&amp;target_name=nericson&amp;contents=write"
+            target="_blank"
+            rel="noopener noreferrer"
+            >fine-grained token</a
+          >
+          restricted to <strong>wls-library-acquisitions-data</strong> with
+          Contents read and write. The token stays in memory for this tab.
+        </p>
+        <button class="primary">Connect and sync</button>
+      </form>
+      <div id="connected-tools" hidden>
+        <button id="refresh" class="outline">Refresh from GitHub</button>
+        <button id="disconnect" class="quiet">Disconnect</button>
+      </div>
+      <p id="connect-msg" role="status"></p>
+      <hr />
+      <button id="export" class="under">Download register JSON ↓</button>
+    </dialog>
+    <dialog id="confirm">
+      <h2 id="confirm-title"></h2>
+      <p id="confirm-body"></p>
+      <div class="modal-foot">
+        <button id="cancel" class="outline">Cancel</button
+        ><button id="yes" class="primary">Confirm</button>
+      </div>
+    </dialog>
+    <div id="notice" role="status" aria-live="polite"></div>
+  </body>
+</html>

@@ -6,7 +6,7 @@ Paste an email, drop its text, or choose an EML, Outlook MSG or TXT file. Review
 
 ## Storage and prices
 
-The site opens with a persistent device-local register. Choose **Connect private register** in the masthead to merge local records into the private [acquisitions register](https://github.com/nericson/wls-library-acquisitions-data). Use a fine-grained GitHub token limited to that single repository with Contents read/write. A new tab or reload requires reconnecting to edit a previously synced register. The last synced copy stays available for reading. Each remote write checks the current revision. Download register JSON from the storage panel for an independent copy.
+The site opens with a persistent device-local register. Supported browsers also maintain a private register.json file in their origin-specific file storage. Choose **Connect private register** in the masthead to merge local records into the private [acquisitions register](https://github.com/nericson/wls-library-acquisitions-data). Use a fine-grained GitHub token limited to that single repository with Contents read/write. A new tab or reload requires reconnecting to edit a previously synced register. The last synced copy stays available for reading. Each remote write checks the current revision. Download register JSON from the storage panel for an independent copy.
 
 The private register holds a single versioned JSON file with live, saved and purchased arrays. Each move is a single commit. New email bodies and sender details stay in the intake form. Edition lookups send the parsed ISBN or title and author to Google Books and Open Library. Staff should review extracted titles, including messages with forwarding or signatures.
 
