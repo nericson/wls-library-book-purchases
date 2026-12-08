@@ -1,0 +1,13 @@
+{
+  "dependencies": {
+    "@kenjiuno/msgreader": "^1.29.0",
+    "buffer": "^6.0.3",
+    "esbuild": "^0.28.2",
+    "postal-mime": "^4.2.1",
+    "safe-buffer": "^5.2.1"
+  },
+  "private": true,
+  "scripts": {
+    "bundle": "esbuild mail-entry.js --bundle --format=esm --platform=browser --minify --alias:iconv-lite=./codec.js --alias:buffer=./node_modules/buffer/index.js --inject:shim.js --outfile=../../assets/mail.js"
+  }
+}
